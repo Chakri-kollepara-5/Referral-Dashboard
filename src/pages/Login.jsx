@@ -7,15 +7,15 @@ import { LogIn, AlertCircle } from 'lucide-react';
 export default function Login() {
   const navigate = useNavigate();
   
-  const token = Cookies.get('jwt_token');
-  if (token) {
-    return <Navigate to="/" replace />;
-  }
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const token = Cookies.get('jwt_token');
+  if (token) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
