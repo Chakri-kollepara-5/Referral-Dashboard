@@ -7,8 +7,8 @@ import { LogIn, AlertCircle } from 'lucide-react';
 export default function Login() {
   const navigate = useNavigate();
   
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@example.com');
+  const [password, setPassword] = useState('admin123');
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -92,6 +92,13 @@ export default function Login() {
             )}
           </button>
         </form>
+
+        <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <p>Test Credentials:</p>
+          <p style={{ fontFamily: 'monospace', marginTop: '0.25rem' }}>
+            admin@example.com / admin123
+          </p>
+        </div>
       </main>
     </div>
   );
